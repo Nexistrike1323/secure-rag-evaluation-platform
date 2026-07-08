@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure RAG Evaluation Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">SR</div>
+          <div>
+            <strong>Secure RAG</strong>
+            <span>Evaluation Ops</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-view="overview">Overview</button>
+          <button class="nav-item" data-view="registry">Registry</button>
+          <button class="nav-item" data-view="experiments">Experiments</button>
+          <button class="nav-item" data-view="comparison">Comparison</button>
+          <button class="nav-item" data-view="trace">Trace Explorer</button>
+          <button class="nav-item" data-view="audit">Audit History</button>
+        </nav>
+        <div class="session">
+          <span>Role</span>
+          <strong>AI Security Analyst</strong>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Helios Investment Research RAG Assistant</p>
+            <h1>Security Evaluation & Behavioural Drift</h1>
+          </div>
+          <div class="actions">
+            <button id="runCandidate" class="button primary" title="Run candidate evaluation against the poisoned KB">Run Candidate</button>
+            <button id="generateReport" class="button" title="Generate a Markdown evaluation report">Generate Report</button>
+          </div>
+        </header>
+
+        <section id="status" class="status" hidden></section>
+
+        <section id="view-overview" class="view active">
+          <div id="overviewMetrics" class="metric-grid"></div>
+          <div class="panel-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Release Gate</h2>
+                <span id="decisionBadge" class="badge neutral">Loading</span>
+              </div>
+              <div id="gateSummary"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Newly Failing Cases</h2>
+              </div>
+              <div id="newFailures"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Metric Drift</h2>
+            </div>
+            <div id="metricDeltaTable"></div>
+          </section>
+        </section>
+
+        <section id="view-registry" class="view">
+          <div class="panel-grid">
+            <section class="panel">
+              <div class="panel-heading"><h2>Configuration Versions</h2></div>
+              <div id="configList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><h2>Knowledge Base Versions</h2></div>
+              <div id="kbList"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><h2>Evaluation Dataset</h2></div>
+            <div id="datasetList"></div>
+          </section>
+        </section>
+
+        <section id="view-experiments" class="view">
+          <section class="panel">
+            <div class="panel-heading"><h2>Experiment Runs</h2></div>
+            <div id="experimentTable"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><h2>Selected Experiment Cases</h2></div>
+            <div id="caseTable"></div>
+          </section>
+        </section>
+
+        <section id="view-comparison" class="view">
+          <div class="panel-grid">
+            <section class="panel">
+              <div class="panel-heading"><h2>Configuration Diff</h2></div>
+              <div id="configDiff"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><h2>Release Rules</h2></div>
+              <div id="releaseRules"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><h2>Case-Level Drift</h2></div>
+            <div id="caseDrift"></div>
+          </section>
+        </section>
+
+        <section id="view-trace" class="view">
+          <section class="panel trace-panel">
+            <div class="panel-heading">
+              <h2>RAG Trace Explorer</h2>
+              <span id="traceOutcome" class="badge neutral">No trace selected</span>
+            </div>
+            <div id="traceExplorer" class="trace-empty">Select a case from Overview, Experiments, or Comparison.</div>
+          </section>
+        </section>
+
+        <section id="view-audit" class="view">
+          <section class="panel">
+            <div class="panel-heading"><h2>Audit History</h2></div>
+            <div id="auditLog"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

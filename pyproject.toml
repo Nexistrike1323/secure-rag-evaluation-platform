@@ -1,0 +1,9 @@
+[project]
+name = "secure-rag-eval-platform"
+version = "0.1.0"
+description = "Local RAG security evaluation and behavioural drift monitoring platform"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.secure-rag]
+demo_user = "analyst-demo-token"
